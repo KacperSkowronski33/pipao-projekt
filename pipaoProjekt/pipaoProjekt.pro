@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui charts
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -10,13 +10,13 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp
+    src\ui\mainwindow.cpp
 
 HEADERS += \
-    mainwindow.h
+    src\ui\mainwindow.h
 
 FORMS += \
-    mainwindow.ui
+    src\ui\mainwindow.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
