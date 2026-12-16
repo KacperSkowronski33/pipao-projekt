@@ -3,12 +3,16 @@
 #include <QObject>
 #include <QTimer>
 #include "Types.h"
+#include "SystemMetricsReader.h"
+#include "ProcessManager.h"
 
 class TelemetryWorker : public QObject {
     Q_OBJECT
 
 public:
     explicit TelemetryWorker(QObject* parent = nullptr);
+
+    SystemInfo fetchSystemInfo() const;
 
 public slots:
     void start(int intervalMs);
@@ -21,9 +25,7 @@ private slots:
     void collectMetrics();
 
 private:
-    void readRamUsage(double& usedMB, double& totalMB) const;
-    double readCpuUsage();      
-    double readDiskActivity(); 
-
     QTimer* m_timer = nullptr;
+    SystemMetricsReader m_metricsReader;
+    ProcessManager m_processManager;
 };
