@@ -2,12 +2,16 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "ui_MainWindow.h"
+#include "Types.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
 }
 QT_END_NAMESPACE
+
+class DataController;
 
 class MainWindow : public QMainWindow
 {
@@ -17,7 +21,11 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+private slots:
+    void onMetricsUpdated(const SystemSnapshot& snapshot);
+
 private:
     Ui::MainWindow *ui;
+    DataController* m_controller = nullptr;
 };
 #endif // MAINWINDOW_H
