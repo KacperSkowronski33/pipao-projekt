@@ -200,7 +200,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="src\services\DataContoller.cpp" />
+    <ClCompile Include="src\services\DataController.cpp" />
     <ClCompile Include="src\system\TelemetryWorker.cpp" />
     <ClCompile Include="src\ui\mainwindow.cpp" />
   </ItemGroup>

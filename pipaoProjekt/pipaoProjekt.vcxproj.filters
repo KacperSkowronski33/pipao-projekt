@@ -43,7 +43,7 @@
     <ClCompile Include="src\ui\mainwindow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\services\DataContoller.cpp">
+    <ClCompile Include="src\services\DataController.cpp">
       <Filter>Generated Files</Filter>
     </ClCompile>
     <ClCompile Include="src\system\TelemetryWorker.cpp">
