@@ -2,9 +2,9 @@
 
 #include <QObject>
 #include <QTimer>
-#include "Types.h"
-#include "SystemMetricsReader.h"
-#include "ProcessManager.h"
+#include "src/system/SystemMetricsReader.h"
+#include "src/system/ProcessManager.h"
+#include "src/domain/Types.h"
 
 class TelemetryWorker : public QObject {
     Q_OBJECT

@@ -10,10 +10,20 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    src\ui\mainwindow.cpp
+    src\ui\mainwindow.cpp \
+    src\services\DataController.cpp \
+    src\system\ProcessManager.cpp \
+    src\system\SystemMetricsReader.cpp \
+    src\system\TelemetryWorker.cpp \
 
 HEADERS += \
-    src\ui\mainwindow.h
+    src\services\DataController.h \
+    src\domain\Types.h \
+    src\ui\mainwindow.h \
+    src\system\ProcessManager.h \
+    src\system\SystemMetricsReader.h \
+    src\system\TelemetryWorker.h \
+    src\system\TelemetryWorker.h.cpp \
 
 FORMS += \
     src\ui\mainwindow.ui

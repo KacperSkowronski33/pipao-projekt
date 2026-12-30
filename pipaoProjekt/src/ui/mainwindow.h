@@ -2,8 +2,9 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "src/domain/Types.h"
 #include "ui_MainWindow.h"
-#include "Types.h"
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

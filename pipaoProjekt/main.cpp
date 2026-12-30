@@ -1,6 +1,6 @@
-#include "mainwindow.h"
-#include "domain/Types.h"
-#include "ui/mainwindow.h"
+//#include "mainwindow.h"
+#include "src/domain/Types.h"
+#include "src/ui/mainwindow.h"
 
 #include <QApplication>
 

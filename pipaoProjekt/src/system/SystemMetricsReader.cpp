@@ -20,10 +20,7 @@ namespace {
     QString readRegistryString(HKEY root, const wchar_t* subKey, const wchar_t* valueName) {
         wchar_t buffer[256]{};
         DWORD bufferSize = sizeof(buffer);
-        const LONG status = RegGetValueW(
-            root, subKey, valueName,
-            RRF_RT_REG_SZ, nullptr, buffer, &bufferSize
-        );
+        const LONG status = RegGetValueW(root, subKey, valueName,RRF_RT_REG_SZ, nullptr, buffer, &bufferSize);
         if (status == ERROR_SUCCESS) {
             return QString::fromWCharArray(buffer).trimmed();
         }
@@ -132,27 +129,10 @@ SystemInfo SystemMetricsReader::readSystemInfo() const {
     double usedMB = 0.0;
     readRamUsage(usedMB, info.totalRamMB);
 
-    info.cpuName = readRegistryString(
-        HKEY_LOCAL_MACHINE,
-        L"HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0",
-        L"ProcessorNameString"
-    );
-
-    const QString productName = readRegistryString(
-        HKEY_LOCAL_MACHINE,
-        L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
-        L"ProductName"
-    );
-    const QString displayVer = readRegistryString(
-        HKEY_LOCAL_MACHINE,
-        L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
-        L"DisplayVersion"
-    );
-    const QString build = readRegistryString(
-        HKEY_LOCAL_MACHINE,
-        L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
-        L"CurrentBuildNumber"
-    );
+    info.cpuName = readRegistryString(HKEY_LOCAL_MACHINE, L"HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0",L"ProcessorNameString");
+    const QString productName = readRegistryString(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", L"ProductName");
+    const QString displayVer = readRegistryString(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", L"DisplayVersion");
+    const QString build = readRegistryString(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", L"CurrentBuildNumber");
 
     info.osVersion = QString("%1 %2 (Build %3)").arg(productName, displayVer, build);
     return info;

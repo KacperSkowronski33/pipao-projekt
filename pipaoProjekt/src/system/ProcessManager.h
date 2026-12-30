@@ -2,7 +2,7 @@
 
 #include <QVector>
 #include <cstdint>
-#include "Types.h"
+#include "src/domain/Types.h"
 
 class ProcessManager {
 private:

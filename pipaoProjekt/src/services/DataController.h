@@ -2,7 +2,7 @@
 
 #include <QObject>
 #include <QThread>
-#include "Types.h"
+#include "src/domain/Types.h"
 
 class TelemetryWorker;
 
