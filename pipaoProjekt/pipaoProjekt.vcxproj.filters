@@ -49,6 +49,12 @@
     <ClCompile Include="src\system\TelemetryWorker.cpp">
       <Filter>Generated Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\system\SystemMetricsReader.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\system\ProcessManager.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <QtMoc Include="src\ui\mainwindow.h">
@@ -63,6 +69,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\domain\Types.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\system\SystemMetricsReader.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\system\ProcessManager.h">
       <Filter>Generated Files</Filter>
     </ClInclude>
   </ItemGroup>

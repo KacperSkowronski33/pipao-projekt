@@ -201,6 +201,8 @@
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\services\DataController.cpp" />
+    <ClCompile Include="src\system\ProcessManager.cpp" />
+    <ClCompile Include="src\system\SystemMetricsReader.cpp" />
     <ClCompile Include="src\system\TelemetryWorker.cpp" />
     <ClCompile Include="src\ui\mainwindow.cpp" />
   </ItemGroup>
@@ -209,6 +211,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\domain\Types.h" />
+    <ClInclude Include="src\system\ProcessManager.h" />
+    <ClInclude Include="src\system\SystemMetricsReader.h" />
     <QtMoc Include="src\system\TelemetryWorker.h" />
     <QtMoc Include="src\services\DataController.h" />
   </ItemGroup>

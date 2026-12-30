@@ -21,14 +21,17 @@ MainWindow::~MainWindow()
 }
 
 void MainWindow::onMetricsUpdated(const SystemSnapshot& snapshot) {
-    const double percent = (snapshot.ramTotalMB > 0.0)
+    const double ramPercent = (snapshot.ramTotalMB > 0.0)
         ? (snapshot.ramUsedMB / snapshot.ramTotalMB) * 100.0
         : 0.0;
-   
+
     ui->ramLbl->setText(
-        QString("RAM: %1 / %2 MB (%3%)")
-        .arg(snapshot.ramUsedMB, 0, 'f', 1)
-        .arg(snapshot.ramTotalMB, 0, 'f', 1)
-        .arg(percent, 0, 'f', 1)
+        QString("CPU: %1% | RAM: %2 / %3 MB (%4%) | Dysk: %5% | Procesy: %6")
+        .arg(snapshot.cpuUsagePercent, 0, 'f', 1)
+        .arg(snapshot.ramUsedMB, 0, 'f', 0)
+        .arg(snapshot.ramTotalMB, 0, 'f', 0)
+        .arg(ramPercent, 0, 'f', 1)
+        .arg(snapshot.diskActivityPercent, 0, 'f', 1)
+        .arg(snapshot.processCount)
     );
 }
